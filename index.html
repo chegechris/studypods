@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>USIU Study Pods Booking</title>
+  <link rel="stylesheet" href="style-dark.css" />
+</head>
+<body>
+  <header>
+    <h1>USIU-A Study Pods </h1>
+  </header>
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0;">A) Booking Form</h2>
+      <div class="row">
+        <div>
+          <label for="podSelect">Pod</label>
+          <select id="podSelect" aria-label="Select pod"></select>
+        </div>
+        <div>
+          <label for="timeInput">Time (1-hour blocks)</label>
+          <input id="timeInput" type="time" step="3600" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <div style="grid-column:1 / -1;">
+          <label for="studentsInput">Student IDs (comma-separated)</label>
+          <input id="studentsInput" type="text" placeholder="e.g., SST-101, SIT-045" />
+        </div>
+      </div>
+      <div class="actions" style="margin-top:12px;">
+        <button id="bookBtn" type="button">Book</button>
+      </div>
+      <div id="errors" role="alert" aria-live="polite"></div>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;">B) Bookings Table</h2>
+      <div style="overflow:auto; margin-top:8px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Pod</th>
+              <th>Time</th>
+              <th># Students</th>
+              <th>Student IDs</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsBody">
+            <tr>
+              <td class="muted" colspan="6">No bookings yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;">C) Insights</h2>
+      <div class="grid-3" id="kpiWrap" style="margin-bottom:12px;"></div>
+      <div id="perPodWrap" class="small"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
